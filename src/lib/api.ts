@@ -242,6 +242,8 @@ export interface Match {
   status: MatchStatus;
   homeScore: number | null;
   awayScore: number | null;
+  homeFormation: string | null; // <-- AGREGA ESTO
+  awayFormation: string | null; // <-- AGREGA ESTO
   homePenalties: number | null;
   awayPenalties: number | null;
   createdAt: string;
@@ -459,6 +461,9 @@ export class ApiError extends Error {
     super(messages.join(" · "));
   }
 }
+
+
+
 
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   const isFormData =
@@ -998,4 +1003,11 @@ export function cloudinaryUrl(
   if (idx === -1) return url;
   const insertAt = idx + CLOUDINARY_BASE.length;
   return `${url.slice(0, insertAt)}${transform}/${url.slice(insertAt)}`;
+  
+
+  
+
+
 }
+
+

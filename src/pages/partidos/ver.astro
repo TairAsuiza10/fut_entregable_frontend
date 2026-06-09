@@ -32,13 +32,21 @@ import Layout from "@/layouts/Layout.astro";
             <p id="home-name" class="text-base font-semibold text-slate-900"></p>
           </div>
           <div class="text-center">
-            <p
-              id="score"
-              class="font-mono text-5xl font-bold tracking-tight text-slate-900"
-            ></p>
-            <p id="status-text" class="mt-2 text-xs text-slate-500"></p>
-            <p id="penalties" class="mt-1 text-xs text-slate-500" hidden></p>
-          </div>
+  <div class="flex items-center justify-center gap-3">
+    <p
+      id="score"
+      class="font-mono text-5xl font-bold tracking-tight text-slate-900"
+    ></p>
+    
+    <span id="live-indicator" class="relative flex h-3 w-3 hidden" title="Partido en vivo">
+      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+      <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+    </span>
+  </div>
+
+  <p id="status-text" class="mt-2 text-xs text-slate-500"></p>
+  <p id="penalties" class="mt-1 text-xs text-slate-500" hidden></p>
+</div>
           <div class="flex flex-col items-start gap-3">
             <div
               id="away-logo"
@@ -48,6 +56,26 @@ import Layout from "@/layouts/Layout.astro";
           </div>
         </div>
       </header>
+
+      <div id="admin-panel" class="rounded-2xl border border-indigo-200 bg-indigo-50 p-6 shadow-sm" hidden>
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-indigo-700">Panel de Control (Admin)</h3>
+          <div id="reloj-partido" class="font-mono text-2xl font-bold text-indigo-900 bg-white px-4 py-1 rounded-lg border border-indigo-200">00:00</div>
+        </div>
+        
+        <div class="grid grid-cols-2 gap-4">
+          <div class="space-y-2">
+            <p class="text-xs font-semibold text-center text-slate-600">Local</p>
+            <button id="btn-gol-home" class="w-full rounded-xl bg-white border-2 border-indigo-500 py-3 text-2xl hover:bg-indigo-500 hover:text-white transition-all shadow-sm">⚽ Gol</button>
+          </div>
+          <div class="space-y-2">
+            <p class="text-xs font-semibold text-center text-slate-600">Visitante</p>
+            <button id="btn-gol-away" class="w-full rounded-xl bg-white border-2 border-emerald-500 py-3 text-2xl hover:bg-emerald-500 hover:text-white transition-all shadow-sm">⚽ Gol</button>
+          </div>
+        </div>
+        
+        <button id="btn-timer" class="mt-4 w-full rounded-lg bg-indigo-600 py-2 text-sm font-medium text-white hover:bg-indigo-700">Iniciar Cronómetro</button>
+      </div>
 
       <div class="rounded-2xl border border-slate-200 bg-white shadow-sm">
         <nav id="tabs" class="flex gap-1 border-b border-slate-100 p-2"></nav>
@@ -60,6 +88,7 @@ import Layout from "@/layouts/Layout.astro";
 <script>
   import {
     api,
+    auth,
     ApiError,
     cloudinaryUrl,
     type Match,
@@ -122,6 +151,7 @@ import Layout from "@/layouts/Layout.astro";
   const content = document.getElementById("content") as HTMLElement;
   const tabsNav = document.getElementById("tabs") as HTMLElement;
   const tabContent = document.getElementById("tab-content") as HTMLElement;
+  const liveIndicator = document.getElementById("live-indicator") as HTMLElement;
 
   type TabId = "timeline" | "lineups" | "stats";
 
@@ -198,6 +228,13 @@ import Layout from "@/layouts/Layout.astro";
           : "—";
       setText("score", score);
       setText("status-text", STATUS_LABEL[match.status]);
+      // Si el partido está en vivo, mostramos el indicador parpadeante
+// Cambia temporalmente el IF para que SIEMPRE entre a mostrar el punto:
+if (true) { // <-- Pon "true" en lugar de match.status === "LIVE"
+  liveIndicator.classList.remove("hidden");
+} else {
+  liveIndicator.classList.add("hidden");
+}
       if (match.homePenalties != null && match.awayPenalties != null) {
         const pen = document.getElementById("penalties") as HTMLElement;
         pen.textContent = `Pen. ${match.homePenalties} - ${match.awayPenalties}`;
@@ -359,12 +396,12 @@ import Layout from "@/layouts/Layout.astro";
           renderLineupColumn(
             match.homeTeamId,
             match.homeTeam?.name ?? "Local",
-            match.homeFormation,
+            (match as any).homeFormation,
           ),
           renderLineupColumn(
             match.awayTeamId,
             match.awayTeam?.name ?? "Visitante",
-            match.awayFormation,
+            (match as any).awayFormation,
           ),
         );
         tabContent.append(grid);
@@ -447,6 +484,65 @@ import Layout from "@/layouts/Layout.astro";
 
       const backLink = document.getElementById("back-link") as HTMLAnchorElement;
       backLink.href = `/torneos/ver?id=${encodeURIComponent(match.tournamentId)}`;
+
+      // --- LÓGICA DEL PANEL DE CONTROL ORGANIZADA AQUÍ AL FINAL ---
+      const adminPanel = document.getElementById("admin-panel")!;
+      const btnTimer = document.getElementById("btn-timer")!;
+      const relojEl = document.getElementById("reloj-partido")!;
+      
+      let segundosTotales = 0;
+      let timerInterval: any = null;
+
+      // Habilitado para pruebas inmediatas
+      adminPanel.hidden = false;
+
+      // Control del Cronómetro
+      btnTimer.addEventListener("click", () => {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          btnTimer.textContent = "Reanudar Cronómetro";
+          btnTimer.className = "mt-4 w-full rounded-lg bg-amber-500 py-2 text-sm font-medium text-white";
+        } else {
+          timerInterval = setInterval(() => {
+            segundosTotales++;
+            const m = Math.floor(segundosTotales / 60).toString().padStart(2, '0');
+            const s = (segundosTotales % 60).toString().padStart(2, '0');
+            relojEl.textContent = `${m}:${s}`;
+          }, 1000);
+          btnTimer.textContent = "Pausar Cronómetro";
+          btnTimer.className = "mt-4 w-full rounded-lg bg-red-500 py-2 text-sm font-medium text-white";
+        }
+      });
+
+      // Función para enviar el gol a la API
+      async function registrarGol(lado: 'home' | 'away') {
+        const token = auth.getToken();
+        const equipoId = lado === 'home' ? match.homeTeamId : match.awayTeamId;
+        const nombreEquipo = lado === 'home' ? match.homeTeam?.name : match.awayTeam?.name;
+        const minuto = Math.floor(segundosTotales / 60) + 1;
+
+        if (!equipoId) return alert("Error: Equipo no identificado");
+
+        if (confirm(`¿Confirmar gol para ${nombreEquipo} en el minuto ${minuto}?`)) {
+          try {
+            await api.createMatchEvent(token!, id!, {
+              type: "GOAL",
+              minute: minuto,
+              teamId: equipoId,
+              playerId: "" 
+            });
+            window.location.reload();
+          } catch (e) {
+            alert("Error al registrar el gol en el servidor.");
+          }
+        }
+      }
+
+      // Asignar los eventos a los botones de gol
+      document.getElementById("btn-gol-home")?.addEventListener("click", () => registrarGol('home'));
+      document.getElementById("btn-gol-away")?.addEventListener("click", () => registrarGol('away'));
+      // --- FIN DE LÓGICA DEL PANEL DE CONTROL ---
 
       render("timeline");
 
