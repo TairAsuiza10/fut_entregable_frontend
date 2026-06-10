@@ -1,271 +1,322 @@
 ---
 import Layout from "@/layouts/Layout.astro";
-import Field from "@/components/Field.astro";
-import Alert from "@/components/Alert.astro";
-import { Plus, Pencil, Trash2 } from "@lucide/astro";
+import { Trophy, Shield, Users as UsersIcon, ArrowRight } from "@lucide/astro";
 ---
 
-<Layout title="Admin · Equipos">
-  <main class="mx-auto max-w-5xl px-6 py-10">
-    <header class="flex items-center justify-between">
-      <div>
-        <p class="text-sm font-medium text-indigo-600">Administración</p>
-        <h1 class="mt-1 text-2xl font-semibold tracking-tight text-slate-900">
-          Equipos
-        </h1>
+<Layout title="Campeonato">
+  <div class="fixed inset-0 -z-10 h-full w-full bg-white bg-[linear-gradient(to_right,#f0f0f0_1px,transparent_1px),linear-gradient(to_bottom,#f0f0f0_1px,transparent_1px)] bg-[size:6rem_4rem]">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_500px_at_50%_200px,#c7d2fe,transparent)]"></div>
+  </div>
+
+  <main class="mx-auto max-w-5xl px-6 py-12">
+    <section class="anim-rise text-center py-16">
+      <div class="inline-flex items-center gap-2 bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs font-semibold px-4 py-1.5 rounded-full mb-6 shadow-sm">
+        <span class="relative flex h-2.5 w-2.5">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-indigo-500"></span>
+        </span>
+        Plataforma Oficial
       </div>
-      <button
-        type="button"
-        id="toggle-form"
-        class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-3.5 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-indigo-700"
-      >
-        <Plus size={16} />
-        Nuevo equipo
-      </button>
-    </header>
-
-    <section
-      id="form-section"
-      hidden
-      class="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
-    >
-      <div class="border-b border-slate-100 px-6 py-4">
-        <h2 class="text-base font-semibold text-slate-900">Crear equipo</h2>
+      <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.1]">
+        Gestión profesional de <br class="hidden sm:block" />
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-blue-500">campeonatos de fútbol</span>
+      </h1>
+      <p class="mt-6 text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
+        Consulta torneos en tiempo real, tablas de posiciones, líderes goleadores, resultados en vivo y mucho más.
+      </p>
+      <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
+        <a
+          href="/torneos"
+          class="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-6 py-3 text-base font-semibold text-white shadow-lg shadow-indigo-200 transition-all hover:bg-indigo-700 hover:-translate-y-0.5 focus:outline-none focus:ring-4 focus:ring-indigo-100"
+        >
+          <Trophy size={18} />
+          Explorar torneos
+        </a>
+        <a
+          id="cta-login"
+          href="/login"
+          class="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-slate-200 bg-white/80 backdrop-blur-sm px-6 py-3 text-base font-semibold text-slate-700 shadow-sm transition-all hover:bg-slate-50 hover:border-slate-300 focus:outline-none focus:ring-4 focus:ring-slate-100"
+        >
+          Iniciar sesión
+        </a>
       </div>
-      <form id="create-form" class="space-y-5 px-6 py-5" novalidate>
-        <Alert id="create-error" />
-
-        <Field id="name" label="Nombre" required />
-
-        <div class="grid grid-cols-2 gap-3">
-          <Field id="shortName" label="Abreviatura" placeholder="Ej. RMA" />
-          <Field id="city" label="Ciudad" />
-        </div>
-
-        <div class="grid grid-cols-2 gap-3">
-          <Field id="foundedYear" label="Año de fundación" type="number" placeholder="1903" />
-          <Field id="primaryColor" label="Color principal" type="color" />
-        </div>
-
-        <div class="space-y-1.5">
-          <label for="logo" class="block text-sm font-medium text-slate-700">
-            Escudo <span class="text-slate-400 font-normal">· opcional</span>
-          </label>
-          <input
-            id="logo"
-            name="logo"
-            type="file"
-            accept="image/jpeg,image/png,image/webp"
-            class="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm file:mr-3 file:rounded-md file:border-0 file:bg-slate-100 file:px-3 file:py-1.5 file:text-slate-700"
-          />
-          <p class="text-xs text-slate-500">JPEG, PNG o WebP · máx 5MB</p>
-        </div>
-
-        <div class="flex items-center justify-end gap-2">
-          <button
-            type="button"
-            id="cancel-btn"
-            class="inline-flex items-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
-          >
-            Cancelar
-          </button>
-          <button
-            type="submit"
-            id="submit-btn"
-            class="inline-flex items-center rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-indigo-400"
-          >
-            Crear
-          </button>
-        </div>
-      </form>
     </section>
 
-    <section
-      id="loading"
-      class="mt-8 rounded-2xl border border-slate-200 bg-white p-12 text-center text-sm text-slate-500"
-    >
-      Cargando…
+    <section class="mt-4 mb-16 grid grid-cols-1 sm:grid-cols-3 gap-5 anim-rise" style="animation-delay: 0.1s;">
+      <a href="/torneos" class="group flex items-center gap-5 rounded-2xl border border-slate-200 bg-white/60 backdrop-blur-md p-5 shadow-sm transition-all hover:shadow-lg hover:border-amber-200 hover:-translate-y-1">
+        <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-100 text-amber-600 group-hover:bg-amber-500 group-hover:text-white transition-colors shrink-0">
+          <Trophy size={24} />
+        </span>
+        <div>
+          <p class="font-bold text-slate-900 text-base">Torneos</p>
+          <p class="text-sm text-slate-500">Tabla, fixture y más</p>
+        </div>
+      </a>
+      <a href="/equipos" class="group flex items-center gap-5 rounded-2xl border border-slate-200 bg-white/60 backdrop-blur-md p-5 shadow-sm transition-all hover:shadow-lg hover:border-indigo-200 hover:-translate-y-1">
+        <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-100 text-indigo-600 group-hover:bg-indigo-500 group-hover:text-white transition-colors shrink-0">
+          <Shield size={24} />
+        </span>
+        <div>
+          <p class="font-bold text-slate-900 text-base">Equipos</p>
+          <p class="text-sm text-slate-500">Plantillas y escudos</p>
+        </div>
+      </a>
+      <a href="/jugadores" class="group flex items-center gap-5 rounded-2xl border border-slate-200 bg-white/60 backdrop-blur-md p-5 shadow-sm transition-all hover:shadow-lg hover:border-emerald-200 hover:-translate-y-1">
+        <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-100 text-emerald-600 group-hover:bg-emerald-500 group-hover:text-white transition-colors shrink-0">
+          <UsersIcon size={24} />
+        </span>
+        <div>
+          <p class="font-bold text-slate-900 text-base">Jugadores</p>
+          <p class="text-sm text-slate-500">Catálogo completo</p>
+        </div>
+      </a>
     </section>
 
-    <ul
-      id="list"
-      hidden
-      class="mt-8 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm divide-y divide-slate-100"
-    >
-    </ul>
+    <section class="mt-12">
+      <div class="flex items-end justify-between mb-6">
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">Torneos Destacados</h2>
+          <p class="text-sm text-slate-500 mt-1">Las competiciones más recientes de la liga.</p>
+        </div>
+        <a href="/torneos" class="hidden sm:inline-flex items-center gap-1 text-sm font-medium text-indigo-600 hover:text-indigo-800 transition-colors">
+          Ver todos <ArrowRight size={16} />
+        </a>
+      </div>
+
+      <div id="tournaments-loading" class="flex justify-center items-center rounded-2xl border border-slate-200 bg-white/50 p-12 text-sm text-slate-500">
+        <span class="animate-spin inline-block w-6 h-6 border-[3px] border-current border-t-transparent text-indigo-600 rounded-full mr-3" role="status" aria-label="loading"></span>
+        Cargando torneos…
+      </div>
+
+      <div id="tournaments-empty" hidden class="rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50 p-12 text-center">
+        <Trophy size={32} class="mx-auto text-slate-400 mb-3" />
+        <p class="text-base font-medium text-slate-600">No hay torneos activos por ahora</p>
+        <p class="text-sm text-slate-400 mt-1">Vuelve pronto para ver las nuevas competiciones.</p>
+      </div>
+
+      <div id="tournaments-grid" hidden class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      
+      <div class="mt-6 text-center sm:hidden">
+        <a href="/torneos" class="inline-flex items-center gap-1 text-sm font-medium text-indigo-600 hover:text-indigo-800">
+          Ver todos los torneos <ArrowRight size={16} />
+        </a>
+      </div>
+    </section>
+
+    <section class="mt-16">
+      <div class="flex items-end justify-between mb-6">
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">Últimos Resultados</h2>
+          <p class="text-sm text-slate-500 mt-1">Marcadores de los partidos más recientes.</p>
+        </div>
+      </div>
+
+      <div id="results-loading" class="flex justify-center items-center rounded-2xl border border-slate-200 bg-white/50 p-12 text-sm text-slate-500">
+        <span class="animate-spin inline-block w-6 h-6 border-[3px] border-current border-t-transparent text-indigo-600 rounded-full mr-3" role="status" aria-label="loading"></span>
+        Cargando resultados…
+      </div>
+
+      <div id="results-empty" hidden class="rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50 p-12 text-center">
+        <p class="text-base font-medium text-slate-600">Aún no hay resultados registrados</p>
+      </div>
+
+      <div id="results-list" hidden class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lg shadow-slate-100 divide-y divide-slate-100"></div>
+    </section>
+
   </main>
 </Layout>
 
 <script>
-  import {
-    api,
-    auth,
-    ApiError,
-    cloudinaryUrl,
-    type Team,
-    type CreateTeamPayload,
-  } from "@/lib/api";
+  import { api, auth, cloudinaryUrl, type Tournament, type Match } from "@/lib/api";
 
-  const token = auth.requireAdmin();
-  if (!token) {
-    // requireAdmin redirected
-  } else {
-    const loading = document.getElementById("loading") as HTMLElement;
-    const list = document.getElementById("list") as HTMLUListElement;
-    const toggleBtn = document.getElementById("toggle-form") as HTMLButtonElement;
-    const formSection = document.getElementById("form-section") as HTMLElement;
-    const form = document.getElementById("create-form") as HTMLFormElement;
-    const errorBox = document.getElementById("create-error") as HTMLElement;
-    const submitBtn = document.getElementById("submit-btn") as HTMLButtonElement;
-    const cancelBtn = document.getElementById("cancel-btn") as HTMLButtonElement;
-
-    function showError(messages: string[]) {
-      errorBox.replaceChildren(
-        ...messages.map((m) => {
-          const d = document.createElement("div");
-          d.textContent = m;
-          return d;
-        }),
-      );
-      errorBox.hidden = false;
-    }
-    function clearError() {
-      errorBox.hidden = true;
-      errorBox.replaceChildren();
-    }
-
-    function renderRow(team: Team): HTMLLIElement {
-      const li = document.createElement("li");
-      li.className = "flex items-center gap-4 px-5 py-4";
-
-      const logoBox = document.createElement("div");
-      logoBox.className =
-        "flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-slate-100 text-xs font-semibold text-slate-500";
-      const logo = cloudinaryUrl(team.logoUrl, "w_80,h_80,c_fill,q_auto,f_auto");
-      if (logo) {
-        const img = document.createElement("img");
-        img.src = logo;
-        img.alt = team.name;
-        img.className = "h-full w-full object-cover";
-        logoBox.appendChild(img);
-      } else {
-        logoBox.textContent = team.name[0]?.toUpperCase() ?? "?";
-      }
-
-      const meta = document.createElement("div");
-      meta.className = "min-w-0 flex-1";
-      const name = document.createElement("p");
-      name.className = "truncate font-medium text-slate-900";
-      name.textContent = team.name;
-      const sub = document.createElement("p");
-      sub.className = "truncate text-xs text-slate-500";
-      sub.textContent = [team.shortName, team.city].filter(Boolean).join(" · ");
-      meta.append(name, sub);
-
-      const editLink = document.createElement("a");
-      editLink.href = `/admin/equipos/editar?id=${encodeURIComponent(team.id)}`;
-      editLink.className =
-        "inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50";
-      editLink.innerHTML = "";
-      const editIcon = document.createElement("span");
-      editIcon.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>';
-      const editText = document.createElement("span");
-      editText.textContent = "Editar";
-      editLink.append(editIcon, editText);
-
-      const delBtn = document.createElement("button");
-      delBtn.type = "button";
-      delBtn.className =
-        "inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-white px-3 py-1.5 text-xs font-medium text-rose-700 hover:bg-rose-50";
-      const delIcon = document.createElement("span");
-      delIcon.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg>';
-      const delText = document.createElement("span");
-      delText.textContent = "Eliminar";
-      delBtn.append(delIcon, delText);
-      delBtn.addEventListener("click", async () => {
-        if (!confirm(`¿Eliminar el equipo "${team.name}"?`)) return;
-        try {
-          await api.deleteTeam(token, team.id);
-          await refresh();
-        } catch (err) {
-          alert(
-            err instanceof ApiError ? err.messages.join(" · ") : "Error",
-          );
-        }
-      });
-
-      const actions = document.createElement("div");
-      actions.className = "flex items-center gap-2";
-      actions.append(editLink, delBtn);
-
-      li.append(logoBox, meta, actions);
-      return li;
-    }
-
-    async function refresh() {
-      loading.hidden = false;
-      list.hidden = true;
-      try {
-        const teams = await api.listTeams();
-        loading.hidden = true;
-        list.replaceChildren(...teams.map(renderRow));
-        list.hidden = false;
-      } catch (err) {
-        loading.textContent =
-          err instanceof ApiError ? err.messages.join(" · ") : "Error al cargar";
-      }
-    }
-
-    toggleBtn.addEventListener("click", () => {
-      formSection.hidden = !formSection.hidden;
-      clearError();
-      if (!formSection.hidden) form.reset();
-    });
-    cancelBtn.addEventListener("click", () => {
-      formSection.hidden = true;
-      form.reset();
-      clearError();
-    });
-
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      clearError();
-      const fd = new FormData(form);
-      const file = (fd.get("logo") as File | null) ?? null;
-
-      const payload: CreateTeamPayload = {
-        name: String(fd.get("name") ?? "").trim(),
-        shortName: String(fd.get("shortName") ?? "").trim() || undefined,
-        city: String(fd.get("city") ?? "").trim() || undefined,
-        foundedYear: Number(fd.get("foundedYear")) || undefined,
-        primaryColor: String(fd.get("primaryColor") ?? "").trim() || undefined,
-      };
-
-      submitBtn.disabled = true;
-      submitBtn.textContent = "Creando…";
-
-      try {
-        if (file && file.size > 0) {
-          submitBtn.textContent = "Subiendo escudo…";
-          const upload = await api.uploadImage(token, file, "teams");
-          payload.logoUrl = upload.url;
-          payload.logoPublicId = upload.publicId;
-        }
-        submitBtn.textContent = "Guardando…";
-        await api.createTeam(token, payload);
-        formSection.hidden = true;
-        form.reset();
-        await refresh();
-      } catch (err) {
-        showError(
-          err instanceof ApiError ? err.messages : ["Error inesperado"],
-        );
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Crear";
-      }
-    });
-
-    await refresh();
+  const user = auth.getUser();
+  if (user) {
+    const ctaLogin = document.getElementById("cta-login");
+    if (ctaLogin) ctaLogin.hidden = true;
   }
+
+  const STATUS_LABEL: Record<Tournament["status"], string> = {
+    DRAFT: "Borrador",
+    REGISTRATION: "Inscripciones",
+    IN_PROGRESS: "En curso",
+    FINISHED: "Finalizado",
+  };
+
+  const STATUS_COLOR: Record<Tournament["status"], string> = {
+    DRAFT: "bg-slate-100 text-slate-600 border border-slate-200",
+    REGISTRATION: "bg-emerald-50 text-emerald-700 border border-emerald-200",
+    IN_PROGRESS: "bg-indigo-50 text-indigo-700 border border-indigo-200",
+    FINISHED: "bg-slate-50 text-slate-500 border border-slate-200",
+  };
+
+  const FORMAT_LABEL: Record<Tournament["format"], string> = {
+    LEAGUE: "Liga",
+    KNOCKOUT: "Eliminatoria",
+    GROUPS_KNOCKOUT: "Grupos + Elim.",
+  };
+
+  // ── Torneos ──────────────────────────────────────────────
+  const tourLoading = document.getElementById("tournaments-loading")!;
+  const tourEmpty = document.getElementById("tournaments-empty")!;
+  const tourGrid = document.getElementById("tournaments-grid")!;
+
+  async function loadTournaments() {
+    try {
+      const all = await api.listTournaments();
+      const priority: Tournament["status"][] = ["IN_PROGRESS", "REGISTRATION", "DRAFT", "FINISHED"];
+      const sorted = [...all].sort(
+        (a, b) => priority.indexOf(a.status) - priority.indexOf(b.status)
+      );
+      const visible = sorted.slice(0, 6);
+
+      tourLoading.hidden = true;
+
+      if (visible.length === 0) {
+        tourEmpty.hidden = false;
+        return;
+      }
+
+      tourGrid.hidden = false;
+      for (const t of visible) {
+        const card = document.createElement("a");
+        card.href = `/torneos/ver?id=${encodeURIComponent(t.id)}`;
+        card.className = "anim-card group block rounded-2xl border border-slate-200 bg-white overflow-hidden transition-all duration-300 hover:shadow-xl hover:shadow-indigo-100 hover:-translate-y-1";
+
+        const bannerDiv = document.createElement("div");
+        bannerDiv.className = "h-32 bg-gradient-to-br from-indigo-500 to-blue-600 relative overflow-hidden";
+        
+        // Efecto visual interior del banner
+        const overlay = document.createElement("div");
+        overlay.className = "absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors";
+        bannerDiv.append(overlay);
+
+        const bannerUrl = cloudinaryUrl(t.bannerUrl, "w_600,h_256,c_fill,q_auto,f_auto");
+        if (bannerUrl) {
+          bannerDiv.style.backgroundImage = `url(${bannerUrl})`;
+          bannerDiv.style.backgroundSize = "cover";
+          bannerDiv.style.backgroundPosition = "center";
+        }
+
+        const body = document.createElement("div");
+        body.className = "p-5 relative";
+
+        const badge = document.createElement("span");
+        badge.className = `absolute -top-3.5 left-5 inline-flex rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider bg-white shadow-sm ${STATUS_COLOR[t.status]}`;
+        badge.textContent = STATUS_LABEL[t.status];
+
+        const name = document.createElement("p");
+        name.className = "mt-3 font-bold text-slate-900 text-lg truncate group-hover:text-indigo-600 transition-colors";
+        name.textContent = t.name;
+
+        const meta = document.createElement("div");
+        meta.className = "mt-2 flex items-center gap-2 text-sm text-slate-500 font-medium";
+        meta.innerHTML = `<span>${FORMAT_LABEL[t.format]}</span> <span class="w-1 h-1 rounded-full bg-slate-300"></span> <span>Temp. ${t.season}</span>`;
+
+        body.append(badge, name, meta);
+        card.append(bannerDiv, body);
+        tourGrid.append(card);
+      }
+    } catch {
+      tourLoading.textContent = "No se pudieron cargar los torneos.";
+    }
+  }
+
+  // ── Últimos resultados ────────────────────────────────────
+  const resLoading = document.getElementById("results-loading")!;
+  const resEmpty = document.getElementById("results-empty")!;
+  const resList = document.getElementById("results-list")!;
+
+  async function loadResults() {
+    try {
+      const tournaments = await api.listTournaments();
+      const active = tournaments.filter(
+        (t) => t.status === "IN_PROGRESS" || t.status === "FINISHED"
+      );
+
+      if (active.length === 0) {
+        resLoading.hidden = true;
+        resEmpty.hidden = false;
+        return;
+      }
+
+      const t = active[0];
+      const allMatches = await api.listMatches(t.id);
+      const finished = allMatches
+        .filter((m) => m.status === "FINISHED")
+        .sort((a, b) => {
+          if (!a.kickoff && !b.kickoff) return 0;
+          if (!a.kickoff) return 1;
+          if (!b.kickoff) return -1;
+          return new Date(b.kickoff).getTime() - new Date(a.kickoff).getTime();
+        })
+        .slice(0, 5);
+
+      resLoading.hidden = true;
+
+      if (finished.length === 0) {
+        resEmpty.hidden = false;
+        return;
+      }
+
+      resList.hidden = false;
+
+      const header = document.createElement("div");
+      header.className = "px-6 py-3 bg-slate-50 border-b border-slate-200 flex justify-between items-center";
+      const headerText = document.createElement("p");
+      headerText.className = "text-xs font-bold tracking-wider uppercase text-slate-500";
+      headerText.textContent = t.name;
+      header.append(headerText);
+      resList.append(header);
+
+      for (const m of finished) {
+        const item = document.createElement("a");
+        item.href = `/partidos/ver?id=${encodeURIComponent(m.id)}`;
+        item.className = "grid grid-cols-[1fr_auto_1fr] items-center gap-4 px-6 py-4 transition-colors hover:bg-slate-50 group";
+
+        // Equipo Local
+        const home = document.createElement("div");
+        home.className = "flex items-center justify-end gap-3 min-w-0";
+        const homeName = document.createElement("p");
+        homeName.className = "truncate text-sm font-semibold text-slate-700 group-hover:text-slate-900";
+        homeName.textContent = m.homeTeam?.name ?? "—";
+        const homeShield = document.createElement("div");
+        homeShield.className = "w-8 h-8 rounded-full bg-slate-100 border border-slate-200 flex-shrink-0 flex items-center justify-center text-xs text-slate-400 font-bold";
+        homeShield.textContent = m.homeTeam?.name ? m.homeTeam.name.charAt(0) : "?";
+        home.append(homeName, homeShield);
+
+        // Marcador central
+        const center = document.createElement("div");
+        center.className = "flex flex-col items-center justify-center flex-shrink-0 w-24";
+        const scoreBox = document.createElement("div");
+        scoreBox.className = "bg-slate-900 text-white px-3 py-1 rounded-md shadow-inner";
+        const score = document.createElement("p");
+        score.className = "font-mono text-lg font-bold tabular-nums tracking-widest";
+        score.textContent = `${m.homeScore ?? 0}-${m.awayScore ?? 0}`;
+        scoreBox.append(score);
+        const sub = document.createElement("p");
+        sub.className = "text-[10px] uppercase font-bold text-slate-400 mt-1.5";
+        sub.textContent = m.matchDay ? `Jornada ${m.matchDay.number}` : "Final";
+        center.append(scoreBox, sub);
+
+        // Equipo Visitante
+        const away = document.createElement("div");
+        away.className = "flex items-center justify-start gap-3 min-w-0";
+        const awayShield = document.createElement("div");
+        awayShield.className = "w-8 h-8 rounded-full bg-slate-100 border border-slate-200 flex-shrink-0 flex items-center justify-center text-xs text-slate-400 font-bold";
+        awayShield.textContent = m.awayTeam?.name ? m.awayTeam.name.charAt(0) : "?";
+        const awayName = document.createElement("p");
+        awayName.className = "truncate text-sm font-semibold text-slate-700 group-hover:text-slate-900";
+        awayName.textContent = m.awayTeam?.name ?? "—";
+        away.append(awayShield, awayName);
+
+        item.append(home, center, away);
+        resList.append(item);
+      }
+    } catch {
+      resLoading.textContent = "No se pudieron cargar los resultados.";
+    }
+  }
+
+  loadTournaments();
+  loadResults();
 </script>

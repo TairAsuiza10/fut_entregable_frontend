@@ -147,6 +147,7 @@ import { Plus } from "@lucide/astro";
   if (!token) {
     // redirected
   } else {
+    const authToken = token;
     const loading = document.getElementById("loading") as HTMLElement;
     const list = document.getElementById("list") as HTMLUListElement;
     const toggleBtn = document.getElementById("toggle-form") as HTMLButtonElement;
@@ -211,7 +212,7 @@ import { Plus } from "@lucide/astro";
       delBtn.addEventListener("click", async () => {
         if (!confirm(`¿Eliminar el torneo "${t.name}"?`)) return;
         try {
-          await api.deleteTournament(token, t.id);
+          await api.deleteTournament(authToken, t.id);
           await refresh();
         } catch (err) {
           alert(err instanceof ApiError ? err.messages.join(" · ") : "Error");
@@ -258,10 +259,11 @@ import { Plus } from "@lucide/astro";
       const file = (fd.get("banner") as File | null) ?? null;
 
       const intOrUndef = (key: string) => {
-        const n = Number(fd.get(key));
-        return Number.isFinite(n) && n !== 0 ? n : undefined;
-      };
-
+  const raw = fd.get(key);
+  if (raw === null || raw === "") return undefined;
+  const n = Number(raw);
+  return Number.isFinite(n) ? n : undefined;
+};
       const payload: CreateTournamentPayload = {
         name: String(fd.get("name") ?? "").trim(),
         season: String(fd.get("season") ?? "").trim(),
@@ -282,12 +284,12 @@ import { Plus } from "@lucide/astro";
       try {
         if (file && file.size > 0) {
           submitBtn.textContent = "Subiendo banner…";
-          const upload = await api.uploadImage(token, file, "tournaments");
+          const upload = await api.uploadImage(authToken, file, "tournaments");
           payload.bannerUrl = upload.url;
           payload.bannerPublicId = upload.publicId;
         }
         submitBtn.textContent = "Guardando…";
-        await api.createTournament(token, payload);
+        await api.createTournament(authToken, payload);
         formSection.hidden = true;
         form.reset();
         await refresh();

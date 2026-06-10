@@ -3,314 +3,161 @@ import Layout from "@/layouts/Layout.astro";
 import Field from "@/components/Field.astro";
 import Select from "@/components/Select.astro";
 import Alert from "@/components/Alert.astro";
-import { Plus } from "@lucide/astro";
+import { Plus, Edit, Search } from "@lucide/astro";
 ---
 
 <Layout title="Admin · Jugadores">
   <main class="mx-auto max-w-5xl px-6 py-10">
-    <header class="flex items-center justify-between">
+    <header class="mb-8 border-b border-slate-200 pb-6 flex items-center justify-between">
       <div>
-        <p class="text-sm font-medium text-indigo-600">Administración</p>
-        <h1 class="mt-1 text-2xl font-semibold tracking-tight text-slate-900">
-          Jugadores
-        </h1>
+        <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight">Gestión de Jugadores</h1>
+        <p class="text-slate-500 mt-1">Panel de control actualizado.</p>
       </div>
-      <button
-        type="button"
-        id="toggle-form"
-        class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-3.5 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-indigo-700"
-      >
-        <Plus size={16} />
-        Nuevo jugador
+      <button type="button" id="toggle-form" class="flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-xl font-semibold transition-all shadow-lg shadow-indigo-200">
+        <Plus size={20} /> Nuevo Jugador
       </button>
     </header>
 
-    <section
-      id="form-section"
-      hidden
-      class="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
-    >
-      <div class="border-b border-slate-100 px-6 py-4">
-        <h2 class="text-base font-semibold text-slate-900">Crear jugador</h2>
-      </div>
-      <form id="create-form" class="space-y-5 px-6 py-5" novalidate>
+    <section id="form-section" hidden class="mb-8 p-6 bg-white border border-slate-200 rounded-3xl shadow-sm">
+      <h2 class="text-lg font-bold text-slate-900 mb-4">Registro de nuevo jugador</h2>
+      <form id="create-form" class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <Alert id="create-error" />
-
-        <div class="grid grid-cols-2 gap-3">
-          <Field id="firstName" label="Nombres" required />
-          <Field id="lastName" label="Apellidos" required />
-        </div>
-
-        <div class="grid grid-cols-[1fr_1.4fr] gap-3">
-          <Select
-            id="documentType"
-            label="Tipo de doc."
-            options={[
-              { value: "DNI", label: "DNI" },
-              { value: "CE", label: "Carnet de extranjería" },
-              { value: "PASAPORTE", label: "Pasaporte" },
-              { value: "RUC", label: "RUC" },
-            ]}
-            required
-          />
-          <Field id="documentNumber" label="Número" required />
-        </div>
-
-        <div class="grid grid-cols-2 gap-3">
-          <Field id="birthDate" label="Fecha de nacimiento" type="date" required />
-          <Select
-            id="position"
-            label="Posición"
-            options={[
-              { value: "GK", label: "Portero" },
-              { value: "DEF", label: "Defensa" },
-              { value: "MID", label: "Centrocampista" },
-              { value: "FWD", label: "Delantero" },
-            ]}
-            required
-          />
-        </div>
-
-        <div class="grid grid-cols-2 gap-3">
-          <Select
-            id="preferredFoot"
-            label="Pie hábil"
-            options={[
-              { value: "", label: "—" },
-              { value: "RIGHT", label: "Derecho" },
-              { value: "LEFT", label: "Izquierdo" },
-              { value: "BOTH", label: "Ambidiestro" },
-            ]}
-          />
-          <Field id="nationality" label="Nacionalidad" placeholder="Ej. Peruano" />
-        </div>
-
-        <div class="space-y-1.5">
-          <label for="photo" class="block text-sm font-medium text-slate-700">
-            Foto <span class="text-slate-400 font-normal">· opcional</span>
-          </label>
-          <input
-            id="photo"
-            name="photo"
-            type="file"
-            accept="image/jpeg,image/png,image/webp"
-            class="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm file:mr-3 file:rounded-md file:border-0 file:bg-slate-100 file:px-3 file:py-1.5 file:text-slate-700"
-          />
-        </div>
-
-        <div class="flex items-center justify-end gap-2">
-          <button
-            type="button"
-            id="cancel-btn"
-            class="inline-flex items-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
-          >
-            Cancelar
-          </button>
-          <button
-            type="submit"
-            id="submit-btn"
-            class="inline-flex items-center rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-indigo-400"
-          >
-            Crear
-          </button>
+        <Field id="firstName" label="Nombres" required />
+        <Field id="lastName" label="Apellidos" required />
+        <Select id="documentType" label="Tipo de doc." options={[{value:"DNI",label:"DNI"},{value:"CE",label:"CE"}]} required />
+        <Field id="documentNumber" label="Número" required />
+        <Field id="birthDate" label="Nacimiento" type="date" required />
+        <Select id="position" label="Posición" options={[{value:"GK",label:"Portero"},{value:"DEF",label:"Defensa"},{value:"MID",label:"Centrocampista"},{value:"FWD",label:"Delantero"}]} required />
+        <div class="col-span-full flex justify-end gap-3 mt-2">
+          <button type="button" id="cancel-btn" class="px-5 py-2 rounded-xl border font-semibold">Cancelar</button>
+          <button type="submit" id="submit-btn" class="px-5 py-2 rounded-xl bg-indigo-600 text-white font-semibold">Guardar</button>
         </div>
       </form>
     </section>
 
-    <section
-      id="loading"
-      class="mt-8 rounded-2xl border border-slate-200 bg-white p-12 text-center text-sm text-slate-500"
-    >
-      Cargando…
-    </section>
+    <div id="stats-summary" class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <p class="text-sm font-medium text-slate-500">Total Jugadores</p>
+        <p id="stat-total" class="text-2xl font-bold text-slate-900 mt-1">0</p>
+      </div>
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <p class="text-sm font-medium text-slate-500">Porteros (GK)</p>
+        <p id="stat-gk" class="text-2xl font-bold text-slate-900 mt-1">0</p>
+      </div>
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <p class="text-sm font-medium text-slate-500">Último registro</p>
+        <p id="stat-recent" class="text-xl font-bold text-slate-900 mt-1 pt-1 truncate">--</p>
+      </div>
+    </div>
 
-    <ul
-      id="list"
-      hidden
-      class="mt-8 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm divide-y divide-slate-100"
-    >
-    </ul>
+    <div class="flex flex-col md:flex-row gap-4 mb-6">
+      <div class="relative flex-1">
+        <span class="absolute left-3 top-3 text-slate-400"><Search size={18}/></span>
+        <input type="text" id="search-input" placeholder="Buscar por nombre..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 focus:ring-2 focus:ring-indigo-500 outline-none">
+      </div>
+      <select id="filter-position" class="px-4 py-2.5 rounded-xl border border-slate-200 bg-white font-medium text-slate-700 focus:ring-2 focus:ring-indigo-500 outline-none">
+        <option value="ALL">Todas las posiciones</option>
+        <option value="GK">Portero</option>
+        <option value="DEF">Defensa</option>
+        <option value="MID">Centrocampista</option>
+        <option value="FWD">Delantero</option>
+      </select>
+    </div>
+
+    <ul id="list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></ul>
   </main>
 </Layout>
 
 <script>
-  import {
-    api,
-    auth,
-    ApiError,
-    cloudinaryUrl,
-    type Player,
-    type CreatePlayerPayload,
-  } from "@/lib/api";
+  import { api, auth, cloudinaryUrl, type Player, type DocumentType, type PlayerPosition } from "@/lib/api";
 
-  const POSITION_LABEL: Record<Player["position"], string> = {
-    GK: "Portero",
-    DEF: "Defensa",
-    MID: "Centrocampista",
-    FWD: "Delantero",
-  };
+  let allPlayers: Player[] = [];
 
-  const token = auth.requireAdmin();
-  if (!token) {
-    // requireAdmin redirected
-  } else {
-    const loading = document.getElementById("loading") as HTMLElement;
-    const list = document.getElementById("list") as HTMLUListElement;
-    const toggleBtn = document.getElementById("toggle-form") as HTMLButtonElement;
-    const formSection = document.getElementById("form-section") as HTMLElement;
+  document.addEventListener("DOMContentLoaded", () => {
+    const toggleBtn = document.getElementById("toggle-form");
+    const formSection = document.getElementById("form-section");
+    const cancelBtn = document.getElementById("cancel-btn");
     const form = document.getElementById("create-form") as HTMLFormElement;
-    const errorBox = document.getElementById("create-error") as HTMLElement;
     const submitBtn = document.getElementById("submit-btn") as HTMLButtonElement;
-    const cancelBtn = document.getElementById("cancel-btn") as HTMLButtonElement;
 
-    function showError(messages: string[]) {
-      errorBox.replaceChildren(
-        ...messages.map((m) => {
-          const d = document.createElement("div");
-          d.textContent = m;
-          return d;
-        }),
-      );
-      errorBox.hidden = false;
-    }
-    function clearError() {
-      errorBox.hidden = true;
-      errorBox.replaceChildren();
-    }
+    toggleBtn?.addEventListener("click", () => formSection?.toggleAttribute("hidden"));
+    cancelBtn?.addEventListener("click", () => formSection?.setAttribute("hidden", "true"));
 
-    function renderRow(p: Player): HTMLLIElement {
-      const li = document.createElement("li");
-      li.className = "flex items-center gap-4 px-5 py-4";
-
-      const avatar = document.createElement("div");
-      avatar.className =
-        "flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-slate-100 text-xs font-semibold text-slate-500";
-      const photo = cloudinaryUrl(p.photoUrl, "w_80,h_80,c_fill,g_face,q_auto,f_auto");
-      if (photo) {
-        const img = document.createElement("img");
-        img.src = photo;
-        img.alt = `${p.firstName} ${p.lastName}`;
-        img.className = "h-full w-full object-cover";
-        avatar.appendChild(img);
-      } else {
-        avatar.textContent = `${p.firstName[0] ?? ""}${p.lastName[0] ?? ""}`.toUpperCase();
-      }
-
-      const meta = document.createElement("div");
-      meta.className = "min-w-0 flex-1";
-      const name = document.createElement("p");
-      name.className = "truncate font-medium text-slate-900";
-      name.textContent = `${p.firstName} ${p.lastName}`;
-      const sub = document.createElement("p");
-      sub.className = "truncate text-xs text-slate-500";
-      sub.textContent = [
-        POSITION_LABEL[p.position],
-        `${p.documentType} ${p.documentNumber}`,
-      ].join(" · ");
-      meta.append(name, sub);
-
-      const editLink = document.createElement("a");
-      editLink.href = `/admin/jugadores/editar?id=${encodeURIComponent(p.id)}`;
-      editLink.className =
-        "inline-flex items-center rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50";
-      editLink.textContent = "Editar";
-
-      const delBtn = document.createElement("button");
-      delBtn.type = "button";
-      delBtn.className =
-        "inline-flex items-center rounded-lg border border-rose-200 bg-white px-3 py-1.5 text-xs font-medium text-rose-700 hover:bg-rose-50";
-      delBtn.textContent = "Eliminar";
-      delBtn.addEventListener("click", async () => {
-        if (!confirm(`¿Eliminar al jugador "${p.firstName} ${p.lastName}"?`))
-          return;
-        try {
-          await api.deletePlayer(token, p.id);
-          await refresh();
-        } catch (err) {
-          alert(err instanceof ApiError ? err.messages.join(" · ") : "Error");
-        }
-      });
-
-      const actions = document.createElement("div");
-      actions.className = "flex items-center gap-2";
-      actions.append(editLink, delBtn);
-
-      li.append(avatar, meta, actions);
-      return li;
-    }
-
-    async function refresh() {
-      loading.hidden = false;
-      list.hidden = true;
-      try {
-        const players = await api.listPlayers();
-        loading.hidden = true;
-        list.replaceChildren(...players.map(renderRow));
-        list.hidden = false;
-      } catch (err) {
-        loading.textContent =
-          err instanceof ApiError ? err.messages.join(" · ") : "Error al cargar";
-      }
-    }
-
-    toggleBtn.addEventListener("click", () => {
-      formSection.hidden = !formSection.hidden;
-      clearError();
-      if (!formSection.hidden) form.reset();
-    });
-    cancelBtn.addEventListener("click", () => {
-      formSection.hidden = true;
-      form.reset();
-      clearError();
-    });
-
-    form.addEventListener("submit", async (e) => {
+    form?.addEventListener("submit", async (e) => {
       e.preventDefault();
-      clearError();
-      const fd = new FormData(form);
-      const file = (fd.get("photo") as File | null) ?? null;
-      const preferredFoot = String(fd.get("preferredFoot") ?? "").trim();
-
-      const payload: CreatePlayerPayload = {
-        firstName: String(fd.get("firstName") ?? "").trim(),
-        lastName: String(fd.get("lastName") ?? "").trim(),
-        documentType: fd.get("documentType") as CreatePlayerPayload["documentType"],
-        documentNumber: String(fd.get("documentNumber") ?? "").trim(),
-        birthDate: String(fd.get("birthDate") ?? ""),
-        position: fd.get("position") as CreatePlayerPayload["position"],
-        ...(preferredFoot && {
-          preferredFoot: preferredFoot as CreatePlayerPayload["preferredFoot"],
-        }),
-        ...(String(fd.get("nationality") ?? "").trim() && {
-          nationality: String(fd.get("nationality")).trim(),
-        }),
-      };
-
+      const token = auth.getToken();
+      if (!token) return alert("Debes iniciar sesión");
+      
       submitBtn.disabled = true;
-      submitBtn.textContent = "Creando…";
+      submitBtn.textContent = "Guardando...";
 
+      const fd = new FormData(form);
       try {
-        if (file && file.size > 0) {
-          submitBtn.textContent = "Subiendo foto…";
-          const upload = await api.uploadImage(token, file, "players");
-          payload.photoUrl = upload.url;
-          payload.photoPublicId = upload.publicId;
-        }
-        submitBtn.textContent = "Guardando…";
-        await api.createPlayer(token, payload);
-        formSection.hidden = true;
+        const response = await api.createPlayer(token, {
+          firstName: fd.get("firstName") as string,
+          lastName: fd.get("lastName") as string,
+          documentType: fd.get("documentType") as DocumentType,
+          documentNumber: fd.get("documentNumber") as string,
+          birthDate: fd.get("birthDate") as string,
+          position: fd.get("position") as PlayerPosition,
+        });
+        
+        console.log("Respuesta del servidor:", response); // Esto nos dirá si realmente se creó
+        
         form.reset();
+        formSection?.setAttribute("hidden", "true");
         await refresh();
       } catch (err) {
-        showError(
-          err instanceof ApiError ? err.messages : ["Error inesperado"],
-        );
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Crear";
+        console.error("Error detallado:", err); // IMPORTANTE: Mira la consola del navegador
+        alert("Error al guardar: " + (err instanceof Error ? err.message : "Error desconocido"));
       }
     });
+  });
 
-    await refresh();
+  function renderList(players: Player[]) {
+    const list = document.getElementById("list");
+    if (!list) return;
+
+    list.replaceChildren(...players.map(p => {
+      const li = document.createElement("li");
+      li.className = "group flex items-center gap-4 p-4 bg-white border border-slate-200 rounded-2xl shadow-sm transition-all duration-300 hover:shadow-md hover:border-indigo-200 hover:scale-[1.01]";
+      const photo = cloudinaryUrl(p.photoUrl, "w_100,h_100,c_fill,g_face");
+      li.innerHTML = `
+        <div class="h-14 w-14 rounded-2xl bg-indigo-50 flex items-center justify-center font-bold text-indigo-700 overflow-hidden">
+          ${photo ? `<img src="${photo}" class="w-full h-full object-cover">` : (p.firstName[0] ?? '') + (p.lastName[0] ?? '')}
+        </div>
+        <div class="flex-1">
+          <p class="font-bold text-slate-900">${p.firstName} ${p.lastName}</p>
+          <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-50 font-bold text-indigo-600">${p.position}</span>
+        </div>
+        <a href="/admin/jugadores/editar?id=${p.id}" class="p-2 text-slate-300 hover:text-indigo-600"><Edit size={18}/></a>
+      `;
+      return li;
+    }));
   }
+
+  function applyFilters() {
+    const search = (document.getElementById("search-input") as HTMLInputElement)?.value.toLowerCase();
+    const pos = (document.getElementById("filter-position") as HTMLSelectElement)?.value;
+    renderList(allPlayers.filter(p => 
+      (`${p.firstName} ${p.lastName}`).toLowerCase().includes(search) && 
+      (pos === "ALL" || p.position === pos)
+    ));
+  }
+
+  async function refresh() {
+    try {
+      allPlayers = await api.listPlayers();
+      document.getElementById("stat-total")!.textContent = allPlayers.length.toString();
+      document.getElementById("stat-gk")!.textContent = allPlayers.filter(p => p.position === 'GK').length.toString();
+      document.getElementById("stat-recent")!.textContent = allPlayers[0]?.createdAt ? new Date(allPlayers[0].createdAt).toLocaleDateString() : '--';
+      applyFilters();
+    } catch (e) {
+      console.error(e);
+    }
+  }
+
+  document.getElementById("search-input")?.addEventListener("input", applyFilters);
+  document.getElementById("filter-position")?.addEventListener("change", applyFilters);
+  refresh();
 </script>
